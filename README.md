@@ -27,4 +27,4 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 
 ### 🗓️ Minggu 1 (15 Desember 2026 - 21 Desember 2026)
 
-- Belum ada.
+- **Inisialisasi Project** (`ddcdf7b`): Pembuatan repository dan file dasar project (`package.json`, `.gitignore`, `README.md`).
