@@ -43,5 +43,14 @@ module.exports = (sequelize, DataTypes) => {
         ]
     });
 
+        // TAMBAHAN 1: relasi users 1 - N refresh_token
+        User.associate = (models) => {
+            // Satu pengguna memiliki banyak refresh token
+            User.hasMany(models.RefreshToken, {
+                foreignKey: "user_id",
+                as: "refreshToken",
+                onDelete: "CASCADE"
+            });
+        };
     return User;
 };
