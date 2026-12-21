@@ -19,5 +19,15 @@ module.exports = (sequelize, DataTypes) => {
         ]
     });
 
+    // TAMBAHAN 1: relasi kategori 1 - N barang
+    Kategori.associate = (models) => {
+        // Satu kategori mengelompokkan banyak barang
+        Kategori.hasMany(models.Barang, {
+            foreignKey: "kategori_id",
+            as: "barang",
+            onDelete: "RESTRICT"
+        });
+    };
+
     return Kategori;
 };
