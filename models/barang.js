@@ -73,6 +73,12 @@ module.exports = (sequelize, DataTypes) => {
             as: "pesanan",
             onDelete: "CASCADE"
         });
+        // TAMBAHAN 2: relasi barang 1 - N favorit
+        Barang.hasMany(models.Favorit, {
+            foreignKey: "barang_id",
+            as: "favorit",
+            onDelete: "CASCADE"
+        });
     };
 
     return Barang;
