@@ -4,7 +4,8 @@
     "description": "REST API OperKos: aplikasi preloved barang kos bekas",
     "main": "index.js",
     "scripts": {
-        "start": "nodemon index.js"
+        "start": "nodemon index.js",
+        "seed": "node scripts/seed.js"
     },
     "author": "Miftahul Jannah",
     "license": "ISC",
