@@ -35,3 +35,11 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 - **Model User** (`019fd9e`): Model Sequelize tabel `users` sesuai RAT, termasuk peran ADMIN/CLIENT dan status aktif.
 - **Model RefreshToken** (`e7a888d`): Model tabel `refresh_token` (kedaluwarsa dan dicabut) beserta relasi users 1-N refresh_token.
 - **Model Barang** (`40f6f3e`): Model tabel `barang` sesuai RAT beserta relasi users 1-N barang (penjual) dan kategori 1-N barang (hapus kategori dibatasi).
+
+
+### 🗓️ Minggu 2 (22 Desember 2026 - 28 Desember 2026)
+
+- **Model Pesanan** (`87d221e`): Model tabel `pesanan` sesuai RAT beserta relasi users 1-N pesanan (pembeli) dan barang 1-N pesanan, serta index unik agar satu pembeli hanya punya satu pesanan aktif per barang.
+- **Model Favorit** (`8fca97b`): Model tabel `favorit` sesuai RAT beserta relasi ke users dan barang, satu barang hanya bisa difavoritkan sekali oleh pengguna yang sama.
+- **Data Awal** (`07cb1fc`): Skrip `npm run seed` untuk membuat akun Admin dan 4 kategori awal (Perabot, Elektronik, Peralatan Dapur dan Kebersihan, Lainnya).
+- **Middleware Autentikasi & Peran** (`7df6d84`): Pemeriksaan access token JWT dan pembatasan akses berdasarkan peran Admin atau Client.
