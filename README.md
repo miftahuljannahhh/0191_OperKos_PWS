@@ -42,4 +42,6 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 - **Model Pesanan** (`87d221e`): Model tabel `pesanan` sesuai RAT beserta relasi users 1-N pesanan (pembeli) dan barang 1-N pesanan, serta index unik agar satu pembeli hanya punya satu pesanan aktif per barang.
 - **Model Favorit** (`8fca97b`): Model tabel `favorit` sesuai RAT beserta relasi ke users dan barang, satu barang hanya bisa difavoritkan sekali oleh pengguna yang sama.
 - **Data Awal** (`07cb1fc`): Skrip `npm run seed` untuk membuat akun Admin dan 4 kategori awal (Perabot, Elektronik, Peralatan Dapur dan Kebersihan, Lainnya).
-- **Middleware Autentikasi & Peran** (`7df6d84`): Pemeriksaan access token JWT dan pembatasan akses berdasarkan peran Admin atau Client.
+- **Middleware Autentikasi & Peran** (`7df6d84`): Pemeriksaan access token JWT dan pembatasan akses berdasarkan peran Admin atau Client.- **Controller Autentikasi** (`686a641`): Validasi input sesuai SRS serta logika register, login, refresh token (rotasi, token lama dicabut), logout, dan data pengguna yang sedang login.
+- **Routes Autentikasi** (`d5f7219`): Endpoint `/api/auth/register`, `/login`, `/refresh`, `/logout`, dan `/me`, sudah diuji di Postman.
+- **Kategori** (`1d279b3`): Endpoint `/api/kategori` untuk melihat dan mencari (semua peran) serta menambah, mengubah, dan menghapus (khusus Admin), dengan penolakan nama kembar dan kategori yang masih dipakai barang.
