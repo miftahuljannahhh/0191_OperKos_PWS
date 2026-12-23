@@ -1,8 +1,10 @@
-require("dotenv").config();
+﻿require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const connectDatabase = require("./config/db");
+// TAMBAHAN 1: rute API
+const apiRoutes = require("./routes/api");
 
 const app = express();
 
@@ -42,6 +44,9 @@ app.use(async (req, res, next) => {
 app.get("/", (req, res) => {
     res.json({ message: "OperKos API berjalan" });
 });
+
+// TAMBAHAN 2: semua endpoint API diawali /api
+app.use("/api", apiRoutes);
 
 // Jalankan server ketika index.js dieksekusi langsung di komputer lokal.
 // Vercel tetap dapat mengimpor app tanpa membuka port tambahan.
