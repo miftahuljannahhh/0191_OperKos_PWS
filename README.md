@@ -46,3 +46,7 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 - **Controller Autentikasi** (`686a641`): Validasi input sesuai SRS serta logika register, login, refresh token (rotasi, token lama dicabut), logout, dan data pengguna yang sedang login.
 - **Routes Autentikasi** (`d5f7219`): Endpoint `/api/auth/register`, `/login`, `/refresh`, `/logout`, dan `/me`, sudah diuji di Postman.
 - **Kategori** (`1d279b3`): Endpoint `/api/kategori` untuk melihat dan mencari (semua peran) serta menambah, mengubah, dan menghapus (khusus Admin), dengan penolakan nama kembar dan kategori yang masih dipakai barang.
+- **Controller Barang** (`ade2711`): Katalog barang Tersedia milik pengguna lain, Barang Saya, pencarian judul dan deskripsi, filter kategori, serta tambah, ubah, dan hapus khusus pemilik dengan harga dikirim sebagai angka.
+- **Routes Barang** (`58a3214`): Endpoint `/api/barang` khusus Client. Barang Terjual tidak dapat diubah dan barang dengan pesanan aktif tidak dapat dihapus, sudah diuji di Postman.
+- **Controller Pesanan** (`5dd62e7`): Buat pesanan, Pesanan Saya dan Pesanan Masuk, ubah status sesuai alur Diajukan, Disetujui, Selesai, atau Dibatalkan, barang otomatis Terjual dalam satu transaksi, nomor HP pihak lawan hanya tampil saat Disetujui atau Selesai, dan hapus pesanan oleh pembeli.
+- **Routes Pesanan** (`8b09b80`): Endpoint `/api/pesanan` dan `/api/pesanan/{id}/status` khusus Client, sudah diuji di Postman dengan akun penjual dan pembeli.
