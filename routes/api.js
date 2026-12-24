@@ -6,6 +6,8 @@ const authController = require("../controller/authController");
 const kategoriController = require("../controller/kategoriController");
 // TAMBAHAN 4: controller barang
 const barangController = require("../controller/barangController");
+// TAMBAHAN 6: controller pesanan
+const pesananController = require("../controller/pesananController");
 const authMiddleware = require("../middleware/authMiddleware");
 // TAMBAHAN 2: pembatas akses per peran
 const roleMiddleware = require("../middleware/roleMiddleware");
@@ -37,5 +39,12 @@ router.get("/barang/:id", authMiddleware, roleMiddleware("CLIENT"), barangContro
 router.post("/barang", authMiddleware, roleMiddleware("CLIENT"), barangController.createBarang);
 router.put("/barang/:id", authMiddleware, roleMiddleware("CLIENT"), barangController.updateBarang);
 router.delete("/barang/:id", authMiddleware, roleMiddleware("CLIENT"), barangController.deleteBarang);
+
+// TAMBAHAN 7: Pesanan (SRS 3.5), khusus Client. Hak pembeli/penjual dicek di controller.
+router.get("/pesanan", authMiddleware, roleMiddleware("CLIENT"), pesananController.getAllPesanan);
+router.get("/pesanan/:id", authMiddleware, roleMiddleware("CLIENT"), pesananController.getPesananById);
+router.post("/pesanan", authMiddleware, roleMiddleware("CLIENT"), pesananController.createPesanan);
+router.patch("/pesanan/:id/status", authMiddleware, roleMiddleware("CLIENT"), pesananController.updateStatusPesanan);
+router.delete("/pesanan/:id", authMiddleware, roleMiddleware("CLIENT"), pesananController.deletePesanan);
 
 module.exports = router;
