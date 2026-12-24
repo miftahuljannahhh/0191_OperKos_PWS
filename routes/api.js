@@ -1,9 +1,11 @@
-﻿const express = require("express");
+const express = require("express");
 const router = express.Router();
 
 const authController = require("../controller/authController");
 // TAMBAHAN 1: controller kategori
 const kategoriController = require("../controller/kategoriController");
+// TAMBAHAN 4: controller barang
+const barangController = require("../controller/barangController");
 const authMiddleware = require("../middleware/authMiddleware");
 // TAMBAHAN 2: pembatas akses per peran
 const roleMiddleware = require("../middleware/roleMiddleware");
@@ -28,5 +30,12 @@ router.get("/kategori", authMiddleware, kategoriController.getAllKategori);
 router.post("/kategori", authMiddleware, roleMiddleware("ADMIN"), kategoriController.createKategori);
 router.put("/kategori/:id", authMiddleware, roleMiddleware("ADMIN"), kategoriController.updateKategori);
 router.delete("/kategori/:id", authMiddleware, roleMiddleware("ADMIN"), kategoriController.deleteKategori);
+
+// TAMBAHAN 5: Barang (SRS 3.3), khusus Client. Ubah dan hapus hanya pemilik (dicek di controller).
+router.get("/barang", authMiddleware, roleMiddleware("CLIENT"), barangController.getAllBarang);
+router.get("/barang/:id", authMiddleware, roleMiddleware("CLIENT"), barangController.getBarangById);
+router.post("/barang", authMiddleware, roleMiddleware("CLIENT"), barangController.createBarang);
+router.put("/barang/:id", authMiddleware, roleMiddleware("CLIENT"), barangController.updateBarang);
+router.delete("/barang/:id", authMiddleware, roleMiddleware("CLIENT"), barangController.deleteBarang);
 
 module.exports = router;
