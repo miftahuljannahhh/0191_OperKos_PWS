@@ -31,7 +31,8 @@ module.exports = {
         { name: "Pesanan", description: "Khusus Client (pembeli dan penjual)" },
         { name: "Favorit", description: "Khusus Client, hanya milik sendiri" },
         { name: "Pengguna", description: "Kelola Pengguna, khusus Admin" },
-        { name: "Profil", description: "Profil akun yang sedang login" }
+        { name: "Profil", description: "Profil akun yang sedang login" },
+        { name: "Chatbot", description: "Asisten OperKos berbasis AI (OpenRouter). Halaman chat: /chatbot" }
     ],
     components: {
         securitySchemes: { bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" } }
@@ -206,6 +207,19 @@ module.exports = {
             delete: {
                 tags: ["Pengguna"], summary: "Hapus akun, ditolak bila masih ada pesanan aktif atau akun sendiri", security: bearer,
                 parameters: [idPath], responses: respon([200, 403, 404, 409])
+            }
+        },
+
+        // ===== Chatbot =====
+        "/api/chatbot": {
+            post: {
+                tags: ["Chatbot"], summary: "Tanya Asisten OperKos",
+                description:
+                    "Jawaban dibuat AI dari data kategori dan barang Tersedia. Bila AI tidak dapat dihubungi, " +
+                    "dikirim jawaban cadangan (sumber: cadangan). riwayat opsional, maksimal 6 pesan terakhir.",
+                security: bearer,
+                requestBody: json({ pesan: "Ada meja belajar murah?", riwayat: [] }),
+                responses: respon([200, 400, 401])
             }
         },
 

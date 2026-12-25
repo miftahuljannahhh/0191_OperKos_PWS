@@ -12,6 +12,8 @@ const pesananController = require("../controller/pesananController");
 const favoritController = require("../controller/favoritController");
 // TAMBAHAN 10: controller pengguna dan profil
 const userController = require("../controller/userController");
+// TAMBAHAN 13: controller chatbot
+const chatbotController = require("../controller/chatbotController");
 const authMiddleware = require("../middleware/authMiddleware");
 // TAMBAHAN 2: pembatas akses per peran
 const roleMiddleware = require("../middleware/roleMiddleware");
@@ -67,5 +69,8 @@ router.delete("/users/:id", authMiddleware, roleMiddleware("ADMIN"), userControl
 // TAMBAHAN 12: Profil sendiri, semua peran (REQ-USR-05)
 router.get("/profil", authMiddleware, userController.getProfil);
 router.put("/profil", authMiddleware, userController.updateProfil);
+
+// TAMBAHAN 14: Chatbot AI (OpenRouter), semua peran yang sudah login
+router.post("/chatbot", authMiddleware, chatbotController.tanyaChatbot);
 
 module.exports = router;
