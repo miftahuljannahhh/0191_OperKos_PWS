@@ -8,6 +8,8 @@ const kategoriController = require("../controller/kategoriController");
 const barangController = require("../controller/barangController");
 // TAMBAHAN 6: controller pesanan
 const pesananController = require("../controller/pesananController");
+// TAMBAHAN 8: controller favorit
+const favoritController = require("../controller/favoritController");
 const authMiddleware = require("../middleware/authMiddleware");
 // TAMBAHAN 2: pembatas akses per peran
 const roleMiddleware = require("../middleware/roleMiddleware");
@@ -46,5 +48,11 @@ router.get("/pesanan/:id", authMiddleware, roleMiddleware("CLIENT"), pesananCont
 router.post("/pesanan", authMiddleware, roleMiddleware("CLIENT"), pesananController.createPesanan);
 router.patch("/pesanan/:id/status", authMiddleware, roleMiddleware("CLIENT"), pesananController.updateStatusPesanan);
 router.delete("/pesanan/:id", authMiddleware, roleMiddleware("CLIENT"), pesananController.deletePesanan);
+
+// TAMBAHAN 9: Favorit (SRS 3.6), khusus Client. Hanya pemilik yang dapat mengakses favoritnya.
+router.get("/favorit", authMiddleware, roleMiddleware("CLIENT"), favoritController.getAllFavorit);
+router.post("/favorit", authMiddleware, roleMiddleware("CLIENT"), favoritController.createFavorit);
+router.put("/favorit/:id", authMiddleware, roleMiddleware("CLIENT"), favoritController.updateFavorit);
+router.delete("/favorit/:id", authMiddleware, roleMiddleware("CLIENT"), favoritController.deleteFavorit);
 
 module.exports = router;
