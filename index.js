@@ -7,6 +7,8 @@ const connectDatabase = require("./config/db");
 const apiRoutes = require("./routes/api");
 // TAMBAHAN 3: dokumentasi API (Swagger)
 const openapi = require("./docs/openapi");
+// TAMBAHAN 5: halaman chatbot
+const halamanChatbot = require("./views/chatbot");
 
 const app = express();
 
@@ -37,6 +39,11 @@ app.get("/api-docs", (req, res) => {
     </script>
 </body>
 </html>`);
+});
+
+// TAMBAHAN 6: halaman chat Asisten OperKos (memanggil POST /api/chatbot)
+app.get("/chatbot", (req, res) => {
+    res.send(halamanChatbot);
 });
 
 // Koneksi database dibuat sekali, saat request pertama masuk
