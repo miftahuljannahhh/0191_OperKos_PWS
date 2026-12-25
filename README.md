@@ -21,7 +21,78 @@ Tema project mengikuti Project Akhir Pengembangan Aplikasi Mobile.
 - Swagger / OpenAPI untuk dokumentasi
 - Deployment di Vercel
 
-## 3. Progress Mingguan (Weekly Progress)
+## 3. Link Deployment
+
+| | |
+|---|---|
+| Base URL API | https://0191-oper-kos-pws.vercel.app |
+| Dokumentasi Swagger | https://0191-oper-kos-pws.vercel.app/api-docs |
+| Spesifikasi OpenAPI | https://0191-oper-kos-pws.vercel.app/openapi.json |
+| Halaman Chatbot | https://0191-oper-kos-pws.vercel.app/chatbot |
+
+## 4. Fitur
+
+Fitur mengikuti SRS OperKos v1.1. Peran pengguna: **Admin** dan **Client** (Client dapat menjual sekaligus membeli).
+
+| No | Fitur | Endpoint | Peran |
+|---|---|---|---|
+| 1 | Registrasi, login, refresh token, logout | `/api/auth/*` | Semua |
+| 2 | Kategori barang (lihat dan cari, tambah/ubah/hapus) | `/api/kategori` | Lihat: semua, ubah: Admin |
+| 3 | Barang (katalog, Barang Saya, cari, filter kategori, tambah/ubah/hapus) | `/api/barang` | Client |
+| 4 | Pesanan (ajukan, Pesanan Saya, Pesanan Masuk, ubah status, hapus riwayat) | `/api/pesanan` | Client |
+| 5 | Favorit dengan catatan | `/api/favorit` | Client |
+| 6 | Kelola Pengguna | `/api/users` | Admin |
+| 7 | Profil (nama dan nomor HP) | `/api/profil` | Semua |
+| 8 | Chatbot AI Asisten OperKos | `/api/chatbot`, `/chatbot` | Semua (setelah login) |
+
+Aturan penting:
+- Alur pesanan: **Diajukan → Disetujui → Selesai**, atau **Dibatalkan**. Pesanan Selesai membuat barang **Terjual**.
+- Pembayaran dan serah terima dilakukan langsung (COD) di luar aplikasi. Nomor HP pihak lain baru tampil setelah pesanan Disetujui.
+- Pengguna tidak dapat memesan atau memfavoritkan barangnya sendiri.
+- Password disimpan dalam bentuk hash (bcrypt) dan tidak pernah dikirim pada respons API.
+
+## 5. Cara Memakai API
+
+1. Daftar lewat `POST /api/auth/register` atau login lewat `POST /api/auth/login`.
+2. Salin `accessToken` dari respons login.
+3. Kirim token pada setiap request yang membutuhkan login dengan header `Authorization: Bearer <accessToken>`.
+4. Access token berlaku 15 menit. Bila kedaluwarsa (401), minta token baru lewat `POST /api/auth/refresh` dengan body `{ "refreshToken": "..." }`.
+5. Untuk mencoba langsung dari browser, buka **/api-docs**, jalankan login, klik **Authorize**, lalu tempel `accessToken`.
+
+Format respons:
+~~~json
+{ "message": "Berhasil.", "data": { } }
+~~~
+Jika input tidak valid (400), respons berisi pesan per kolom:
+~~~json
+{ "message": "Data tidak valid.", "errors": { "nama": "Nama wajib diisi." } }
+~~~
+
+Kode status yang dipakai: `200` berhasil, `201` data dibuat, `400` data tidak valid, `401` belum login atau token tidak valid, `403` tidak memiliki akses, `404` data tidak ditemukan, `409` konflik data (misalnya email sudah terdaftar atau status pesanan tidak bisa diubah).
+
+## 6. Chatbot AI
+
+Asisten OperKos menjawab pertanyaan seputar barang dan cara memakai aplikasi. Setiap pertanyaan dikirim ke OpenRouter (model gratis `openrouter/free`) bersama aturan aplikasi dan data terbaru dari database (daftar kategori dan barang Tersedia), sehingga chatbot hanya menyebut barang yang benar-benar ada. Chatbot tidak memberikan nomor HP atau email pengguna. Bila layanan AI tidak dapat dihubungi, API tetap membalas dengan jawaban cadangan.
+
+Contoh request `POST /api/chatbot`:
+~~~json
+{ "pesan": "Ada meja belajar murah?", "riwayat": [] }
+~~~
+
+## 7. Menjalankan di Komputer Lokal
+
+~~~bash
+npm install
+cp .env.example .env   # lalu isi DATABASE_URL, JWT secret, dan OPENROUTER_API_KEY
+npm run seed           # sekali saja: membuat tabel, akun Admin, dan 4 kategori awal
+npm start              # server berjalan di http://localhost:3000
+~~~
+
+## 8. Environment Variables di Vercel
+
+`NODE_ENV=production`, `POSTGRES_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_ACCESS_EXPIRES`, `JWT_REFRESH_EXPIRES`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`.
+
+## 9. Progress Mingguan (Weekly Progress)
 
 Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 
@@ -50,3 +121,9 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 - **Routes Barang** (`58a3214`): Endpoint `/api/barang` khusus Client. Barang Terjual tidak dapat diubah dan barang dengan pesanan aktif tidak dapat dihapus, sudah diuji di Postman.
 - **Controller Pesanan** (`5dd62e7`): Buat pesanan, Pesanan Saya dan Pesanan Masuk, ubah status sesuai alur Diajukan, Disetujui, Selesai, atau Dibatalkan, barang otomatis Terjual dalam satu transaksi, nomor HP pihak lawan hanya tampil saat Disetujui atau Selesai, dan hapus pesanan oleh pembeli.
 - **Routes Pesanan** (`8b09b80`): Endpoint `/api/pesanan` dan `/api/pesanan/{id}/status` khusus Client, sudah diuji di Postman dengan akun penjual dan pembeli.
+- **Favorit** (`a0e82c6`, `abdd73c`): Endpoint `/api/favorit` khusus Client untuk menambah, melihat, mencari, mengubah catatan (maksimal 200 karakter), dan menghapus favorit milik sendiri. Barang sendiri dan favorit kembar ditolak.
+- **Kelola Pengguna & Profil** (`a8bf836`, `d51115c`): Endpoint `/api/users` khusus Admin (lihat, cari, tambah dengan peran, ubah nama/peran/status, hapus) dan `/api/profil` untuk mengubah nama dan nomor HP sendiri. Admin tidak dapat menonaktifkan, menurunkan peran, atau menghapus akunnya sendiri, dan token akun yang dinonaktifkan dicabut.
+- **Dokumentasi Swagger** (`8dbdf2d`, `4810d77`): Spesifikasi OpenAPI 3.0 untuk semua endpoint di `/openapi.json` dan tampilan Swagger UI di `/api-docs`.
+- **Chatbot AI** (`7675739`, `2d2d3b0`, `39afde0`): Endpoint `/api/chatbot` yang menjawab pertanyaan pengguna memakai OpenRouter (model gratis) berdasarkan data kategori dan barang Tersedia, dengan jawaban cadangan bila layanan AI tidak dapat dihubungi.
+- **Halaman Chatbot** (`3c1393d`, `eb340f2`): Halaman chat Asisten OperKos di `/chatbot` dengan login, saran pertanyaan, dan pembaruan token otomatis.
+- **Deployment Vercel** (`31a0387`): API dideploy ke Vercel dengan database Neon. Sinkronisasi tabel hanya dijalankan di lokal agar tidak bertabrakan saat beberapa server Vercel menyala bersamaan.
