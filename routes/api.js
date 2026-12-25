@@ -10,6 +10,8 @@ const barangController = require("../controller/barangController");
 const pesananController = require("../controller/pesananController");
 // TAMBAHAN 8: controller favorit
 const favoritController = require("../controller/favoritController");
+// TAMBAHAN 10: controller pengguna dan profil
+const userController = require("../controller/userController");
 const authMiddleware = require("../middleware/authMiddleware");
 // TAMBAHAN 2: pembatas akses per peran
 const roleMiddleware = require("../middleware/roleMiddleware");
@@ -54,5 +56,16 @@ router.get("/favorit", authMiddleware, roleMiddleware("CLIENT"), favoritControll
 router.post("/favorit", authMiddleware, roleMiddleware("CLIENT"), favoritController.createFavorit);
 router.put("/favorit/:id", authMiddleware, roleMiddleware("CLIENT"), favoritController.updateFavorit);
 router.delete("/favorit/:id", authMiddleware, roleMiddleware("CLIENT"), favoritController.deleteFavorit);
+
+// TAMBAHAN 11: Kelola Pengguna (SRS 3.7), khusus Admin
+router.get("/users", authMiddleware, roleMiddleware("ADMIN"), userController.getAllUsers);
+router.get("/users/:id", authMiddleware, roleMiddleware("ADMIN"), userController.getUserById);
+router.post("/users", authMiddleware, roleMiddleware("ADMIN"), userController.createUser);
+router.put("/users/:id", authMiddleware, roleMiddleware("ADMIN"), userController.updateUser);
+router.delete("/users/:id", authMiddleware, roleMiddleware("ADMIN"), userController.deleteUser);
+
+// TAMBAHAN 12: Profil sendiri, semua peran (REQ-USR-05)
+router.get("/profil", authMiddleware, userController.getProfil);
+router.put("/profil", authMiddleware, userController.updateProfil);
 
 module.exports = router;
