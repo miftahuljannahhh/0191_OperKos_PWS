@@ -1,16 +1,43 @@
-﻿require("dotenv").config();
+require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const connectDatabase = require("./config/db");
 // TAMBAHAN 1: rute API
 const apiRoutes = require("./routes/api");
+// TAMBAHAN 3: dokumentasi API (Swagger)
+const openapi = require("./docs/openapi");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// TAMBAHAN 4: dokumentasi API, dipasang sebelum koneksi database
+// supaya tetap bisa dibuka walaupun database sedang bermasalah
+app.get("/openapi.json", (req, res) => {
+    res.json(openapi);
+});
+
+app.get("/api-docs", (req, res) => {
+    res.send(`<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentasi OperKos API</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+</head>
+<body>
+    <div id="swagger-ui"></div>
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script>
+        SwaggerUIBundle({ url: "/openapi.json", dom_id: "#swagger-ui", persistAuthorization: true });
+    </script>
+</body>
+</html>`);
+});
 
 // Koneksi database dibuat sekali, saat request pertama masuk
 // (pola yang sama dengan praktikum, cocok untuk Vercel)
