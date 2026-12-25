@@ -51,7 +51,7 @@ function instruksiSistem({ daftarKategori, daftarBarang }) {
         `Kategori yang ada: ${daftarKategori}\n\n` +
         `Barang yang sedang tersedia (judul | harga | kondisi | kategori):\n${daftarBarang}\n\n` +
         "Hanya sebutkan barang yang ada di daftar di atas, jangan mengarang barang atau harga. " +
-        "Jangan pernah memberikan nomor HP, email, atau data pribadi pengguna. " +
+        "Jangan pernah memberikan nomor HP, email, atau data pribadi pengguna. Tulis teks biasa tanpa format Markdown (tanpa tanda * atau #). " +
         "Jika pertanyaan tidak berhubungan dengan OperKos atau barang kos, arahkan kembali dengan sopan."
     );
 }
@@ -65,10 +65,8 @@ function bersihkanRiwayat(riwayat) {
         .map((r) => ({ role: r.role, content: r.content.slice(0, 1000) }));
 }
 
-async function tanyaOpenRouter(messages) {
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    if (!apiKey) return null;
-
+// Satu kali permintaan ke OpenRouter. Mengembalikan teks jawaban, atau null bila kosong/gagal.
+async function mintaJawaban(apiKey, messages) {
     const respons = await fetch(URL_OPENROUTER, {
         method: "POST",
         headers: {
@@ -79,19 +77,41 @@ async function tanyaOpenRouter(messages) {
         body: JSON.stringify({
             model: process.env.OPENROUTER_MODEL || MODEL_BAWAAN,
             messages,
-            max_tokens: 600,
+            // Model gratis bisa berupa model "berpikir" (reasoning) yang memakai token sebelum menjawab,
+            // jadi batas token dibuat longgar dan proses berpikirnya diminta singkat serta tidak dikirim
+            max_tokens: 2000,
+            reasoning: { effort: "low", exclude: true },
             temperature: 0.4
         }),
         signal: AbortSignal.timeout(25000)
     });
     if (!respons.ok) {
-        console.error("OpenRouter gagal:", respons.status, await respons.text());
+        console.error("OpenRouter gagal:", respons.status, (await respons.text()).slice(0, 300));
         return null;
     }
 
     const hasil = await respons.json();
-    const jawaban = hasil.choices && hasil.choices[0] && hasil.choices[0].message && hasil.choices[0].message.content;
-    return jawaban ? jawaban.trim() : null;
+    const pilihan = hasil.choices && hasil.choices[0];
+    const isi = pilihan && pilihan.message && pilihan.message.content;
+    if (typeof isi === "string" && isi.trim()) return isi.trim();
+
+    console.error("OpenRouter jawaban kosong:", hasil.model, pilihan && pilihan.finish_reason);
+    return null;
+}
+
+// Coba maksimal 2 kali, karena router gratis bisa memilih model lain pada percobaan kedua
+async function tanyaOpenRouter(messages) {
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+        console.error("OPENROUTER_API_KEY belum diisi, memakai jawaban cadangan.");
+        return null;
+    }
+
+    for (let percobaan = 1; percobaan <= 2; percobaan++) {
+        const jawaban = await mintaJawaban(apiKey, messages);
+        if (jawaban) return jawaban;
+    }
+    return null;
 }
 
 // POST /api/chatbot: pertanyaan pengguna dijawab AI berdasarkan data OperKos
