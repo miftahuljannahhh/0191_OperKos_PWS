@@ -21,6 +21,21 @@ Tema project mengikuti Project Akhir Pengembangan Aplikasi Mobile.
 - Swagger / OpenAPI untuk dokumentasi
 - Deployment di Vercel
 
+### Susunan Folder
+
+| Folder / file | Bagian | Isi |
+|---|---|---|
+| `frontend/` | Front end | Halaman chatbot |
+| `routes/` | Back end | Daftar endpoint |
+| `controller/` | Back end | Logika setiap fitur |
+| `middleware/` | Back end | Pemeriksaan token dan peran |
+| `models/` | Back end | Model Sequelize dan relasi tabel |
+| `config/` | Back end | Konfigurasi database |
+| `utils/` | Back end | Validasi input |
+| `docs/` | Back end | Dokumentasi OpenAPI (Swagger) |
+| `scripts/` | Back end | Data awal (seed) |
+| `index.js` | Back end | Pintu masuk server Express |
+
 ## 3. Link Deployment
 
 | | |
@@ -127,3 +142,11 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 - **Chatbot AI** (`7675739`, `2d2d3b0`, `39afde0`): Endpoint `/api/chatbot` yang menjawab pertanyaan pengguna memakai OpenRouter (model gratis) berdasarkan data kategori dan barang Tersedia, dengan jawaban cadangan bila layanan AI tidak dapat dihubungi.
 - **Halaman Chatbot** (`3c1393d`, `eb340f2`): Halaman chat Asisten OperKos di `/chatbot` dengan login, saran pertanyaan, dan pembaruan token otomatis.
 - **Deployment Vercel** (`31a0387`): API dideploy ke Vercel dengan database Neon. Sinkronisasi tabel hanya dijalankan di lokal agar tidak bertabrakan saat beberapa server Vercel menyala bersamaan.
+
+### 🗓️ Minggu 3 (29 Desember 2026 - 4 Januari 2027)
+
+- **Pemisahan Folder Front End** (`bd00415`): Halaman chatbot dipindah ke folder `frontend` agar terpisah dari kode back end.
+- **Penyesuaian Chatbot** (`4514b07`, `fc6c6ed`): Instruksi chatbot disesuaikan dengan SRS, yaitu aplikasi untuk pengguna umum yang bisa menjadi penjual sekaligus pembeli.
+- **Animasi Menunggu Jawaban** (`1c01140`): Halaman chatbot menampilkan tiga titik bergerak saat menunggu jawaban.
+- **Skema Swagger** (`0070f81`): Skema request dan respons untuk seluruh 31 endpoint, termasuk contoh pesan kesalahan.
+- **Penanganan Input Tidak Wajar** (`1a1da55`): ID terlalu panjang, kolom dengan jenis data yang salah, JSON rusak, dan alamat yang tidak ada dibalas dengan status dan pesan JSON yang jelas.
