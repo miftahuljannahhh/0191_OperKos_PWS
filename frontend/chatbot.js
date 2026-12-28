@@ -25,7 +25,12 @@ module.exports = `<!DOCTYPE html>
     .pesan { max-width: 85%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; line-height: 1.45; font-size: 15px; }
     .pesan.user { align-self: flex-end; background: #00796b; color: #fff; border-bottom-right-radius: 4px; }
     .pesan.assistant { align-self: flex-start; background: #fff; border: 1px solid #d6e3e0; border-bottom-left-radius: 4px; }
-    .pesan.memuat { color: #5b706c; font-style: italic; }
+    /* UBAH 1: tiga titik bergerak saat menunggu jawaban */
+    .pesan.memuat { display: flex; gap: 5px; padding: 14px 16px; }
+    .pesan.memuat span { width: 8px; height: 8px; border-radius: 50%; background: #00796b; animation: titik 1.2s infinite; }
+    .pesan.memuat span:nth-child(2) { animation-delay: 0.2s; }
+    .pesan.memuat span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes titik { 0%, 60%, 100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
     .saran { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .saran button { background: #e0f0ed; color: #00574d; font-weight: 500; padding: 8px 14px; font-size: 14px; }
     form.kirim { display: flex; gap: 8px; align-items: flex-end; }
@@ -164,7 +169,9 @@ module.exports = `<!DOCTYPE html>
         tambahPesan("user", pesan);
         $("isiPesan").value = "";
         $("tombolKirim").disabled = true;
-        const memuat = tambahPesan("assistant", "Sedang mengetik...", "memuat");
+        const memuat = tambahPesan("assistant", "", "memuat");
+        memuat.setAttribute("aria-label", "Asisten sedang menjawab");
+        memuat.innerHTML = "<span></span><span></span><span></span>"; // UBAH 2: tiga titik
         try {
             const r = await kirimKeServer(pesan);
             const isi = await r.json();
