@@ -8,7 +8,7 @@ const apiRoutes = require("./routes/api");
 // TAMBAHAN 3: dokumentasi API (Swagger)
 const openapi = require("./docs/openapi");
 // TAMBAHAN 5: halaman chatbot
-const halamanChatbot = require("./views/chatbot");
+const halamanChatbot = require("./frontend/chatbot");
 
 const app = express();
 
