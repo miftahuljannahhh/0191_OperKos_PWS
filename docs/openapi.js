@@ -1,4 +1,6 @@
 // Dokumentasi API OperKos (OpenAPI 3.0), ditampilkan di /api-docs
+const pasangSkema = require("./skema"); // TAMBAHAN 1
+
 const bearer = [{ bearerAuth: [] }];
 
 // Pembantu agar penulisan endpoint lebih ringkas
@@ -13,7 +15,7 @@ const respon = (kode) => {
 const idPath = { name: "id", in: "path", required: true, schema: { type: "integer" } };
 const query = (name, description, extra = {}) => ({ name, in: "query", required: false, description, schema: { type: "string", ...extra } });
 
-module.exports = {
+const dokumen = {
     openapi: "3.0.3",
     info: {
         title: "OperKos API",
@@ -234,3 +236,6 @@ module.exports = {
         }
     }
 };
+
+// TAMBAHAN 1: skema request dan response (docs/skema.js)
+module.exports = pasangSkema(dokumen);
