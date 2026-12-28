@@ -62,7 +62,7 @@ async function getAllBarang(req, res) {
             ];
         }
         if (kategoriId) {
-            if (!/^\d+$/.test(String(kategoriId))) {
+            if (!/^\d{1,9}$/.test(String(kategoriId))) {
                 return res.status(400).json({ message: "kategori_id harus berupa angka." });
             }
             where.kategori_id = Number(kategoriId);

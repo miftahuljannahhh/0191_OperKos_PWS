@@ -82,6 +82,18 @@ app.get("/", (req, res) => {
 // TAMBAHAN 2: semua endpoint API diawali /api
 app.use("/api", apiRoutes);
 
+// TAMBAHAN 7: alamat yang tidak ada dan JSON yang rusak dibalas JSON, bukan halaman HTML
+app.use((req, res) => {
+    res.status(404).json({ message: "Alamat tidak ditemukan." });
+});
+app.use((error, req, res, next) => {
+    if (error.type === "entity.parse.failed") {
+        return res.status(400).json({ message: "Format JSON tidak valid." });
+    }
+    console.error(error.message);
+    return res.status(error.status || 500).json({ message: "Terjadi kesalahan pada server." });
+});
+
 // Jalankan server ketika index.js dieksekusi langsung di komputer lokal.
 // Vercel tetap dapat mengimpor app tanpa membuka port tambahan.
 if (require.main === module && !process.env.VERCEL) {

@@ -48,7 +48,7 @@ async function createPesanan(req, res) {
         const catatan = String(req.body.catatan || "").trim();
 
         const errors = {};
-        if (!barang_id) errors.barang_id = "Barang wajib dipilih.";
+        if (!/^\d{1,9}$/.test(String(barang_id ?? ""))) errors.barang_id = "Barang wajib dipilih.";
         if (catatan.length > 300) errors.catatan = "Catatan maksimal 300 karakter.";
         if (Object.keys(errors).length > 0) {
             return res.status(400).json({ message: "Data tidak valid.", errors });

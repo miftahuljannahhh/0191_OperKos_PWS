@@ -52,7 +52,7 @@ async function createFavorit(req, res) {
         const catatan = String(req.body.catatan || "").trim();
 
         const errors = {};
-        if (!/^\d+$/.test(String(barang_id ?? ""))) errors.barang_id = "Barang wajib dipilih.";
+        if (!/^\d{1,9}$/.test(String(barang_id ?? ""))) errors.barang_id = "Barang wajib dipilih.";
         const errorCatatan = cekCatatan(catatan);
         if (errorCatatan) errors.catatan = errorCatatan;
         if (Object.keys(errors).length > 0) {

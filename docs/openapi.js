@@ -107,7 +107,7 @@ const dokumen = {
                     query("kategori_id", "Filter kategori", { type: "integer" }),
                     query("tipe", "Isi 'saya' untuk menampilkan barang milik sendiri", { enum: ["saya"] })
                 ],
-                responses: respon([200, 401, 403])
+                responses: respon([200, 400, 401, 403])
             },
             post: {
                 tags: ["Barang"], summary: "Jual barang baru", security: bearer,
@@ -137,7 +137,7 @@ const dokumen = {
                     query("search", "Cari judul barang"),
                     query("status", "Filter status", { enum: ["Diajukan", "Disetujui", "Selesai", "Dibatalkan"] })
                 ],
-                responses: respon([200, 401, 403])
+                responses: respon([200, 400, 401, 403])
             },
             post: {
                 tags: ["Pesanan"], summary: "Ajukan pesanan barang milik orang lain", security: bearer,

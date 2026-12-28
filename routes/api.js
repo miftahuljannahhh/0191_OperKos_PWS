@@ -20,7 +20,7 @@ const roleMiddleware = require("../middleware/roleMiddleware");
 
 // ID pada alamat harus berupa angka, misalnya /kategori/abc dibalas 404
 router.param("id", (req, res, next, id) => {
-    if (!/^\d+$/.test(id)) {
+    if (!/^\d{1,9}$/.test(id)) {
         return res.status(404).json({ message: "Data tidak ditemukan." });
     }
     next();
