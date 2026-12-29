@@ -11,6 +11,8 @@ const openapi = require("./docs/openapi");
 const halamanChatbot = require("./frontend/chatbot");
 // TAMBAHAN 8: halaman depan
 const halamanBeranda = require("./frontend/beranda");
+// TAMBAHAN 9: halaman aplikasi
+const halamanAplikasi = require("./frontend/aplikasi");
 
 const app = express();
 
@@ -46,6 +48,11 @@ app.get("/api-docs", (req, res) => {
 // TAMBAHAN 8: halaman depan di alamat utama
 app.get("/", (req, res) => {
     res.send(halamanBeranda);
+});
+
+// TAMBAHAN 9: halaman aplikasi (katalog, barang, pesanan, favorit, dan menu Admin)
+app.get("/app", (req, res) => {
+    res.send(halamanAplikasi);
 });
 
 // TAMBAHAN 6: halaman chat Asisten OperKos (memanggil POST /api/chatbot)

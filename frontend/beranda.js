@@ -30,7 +30,8 @@ module.exports = `<!DOCTYPE html>
     <h1>Barang kos bekas, pemilik baru.</h1>
     <p>Jual barang kos yang sudah tidak dipakai, atau cari yang masih layak dengan harga lebih hemat.</p>
     <div class="tombol">
-        <a class="utama" href="/chatbot">Tanya Asisten OperKos</a>
+        <a class="utama" href="/app">Buka OperKos</a>
+        <a href="/chatbot">Tanya Asisten OperKos</a>
         <a href="/api-docs">Dokumentasi API</a>
     </div>
     <section class="fitur">
