@@ -171,6 +171,11 @@ async function updateStatusPesanan(req, res) {
         // REQ-PSN-04: pesanan Selesai membuat barang Terjual dalam transaksi yang sama
         if (status === "Selesai") {
             await pesanan.barang.update({ status: "Terjual" }, { transaction: t });
+            // TAMBAHAN 1: pesanan aktif lain untuk barang ini dibatalkan, supaya barang tidak terjual dua kali
+            await Pesanan.update({ status: "Dibatalkan" }, {
+                where: { barang_id: pesanan.barang_id, status: STATUS_AKTIF, id: { [Op.ne]: pesanan.id } },
+                transaction: t
+            });
         }
         await t.commit();
 
