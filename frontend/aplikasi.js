@@ -103,9 +103,9 @@ module.exports = `<!DOCTYPE html>
 <main id="isi"></main>
 <dialog id="kotak"></dialog>
 <div id="kabar" role="status"></div>
-<button id="bukaChat" type="button" hidden>Kepo? Tanya Opi</button>
-<section id="chat" aria-label="Chat dengan Opi" hidden>
-    <div class="chatKepala"><strong>Opi, asisten OperKos</strong><button id="tutupChat" type="button">Tutup</button></div>
+<button id="bukaChat" type="button" hidden>Tanya KosBot</button>
+<section id="chat" aria-label="Chat dengan KosBot" hidden>
+    <div class="chatKepala"><strong>KosBot</strong><button id="tutupChat" type="button">Tutup</button></div>
     <div id="obrolan" aria-live="polite"></div>
     <form id="formChat">
         <input id="isiChat" maxlength="500" placeholder="Tanya apa aja soal OperKos" aria-label="Pertanyaan" autocomplete="off">
@@ -544,8 +544,8 @@ module.exports = `<!DOCTYPE html>
         $("chat").hidden = !buka;
         $("bukaChat").hidden = buka || !pengguna;
         if (buka && !$("obrolan").children.length) {
-            tulisPesan("asisten", "Haii, aku Opi! Lagi nyari barang kos apa? Sini aku spill yang masih ready.");
-            const saran = ["Spill yang paling murah", "Ada meja belajar?", "Cara belinya gimana?"];
+            tulisPesan("asisten", "Hai, aku KosBot! Lagi cari barang kos apa?");
+            const saran = ["Barang paling murah apa?", "Ada meja belajar?", "Gimana cara belinya?"];
             $("obrolan").append(buat("div", { kelas: "saran", id: "saranChat" }, saran.map((s) => buat("button", {
                 type: "button", klik: () => { $("isiChat").value = s; $("formChat").requestSubmit(); }
             }, s))));

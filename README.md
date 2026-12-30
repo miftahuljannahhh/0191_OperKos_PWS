@@ -59,7 +59,7 @@ Fitur mengikuti SRS OperKos v1.1. Peran pengguna: **Admin** dan **Client** (Clie
 | 5 | Favorit dengan catatan | `/api/favorit` | Client |
 | 6 | Kelola Pengguna | `/api/users` | Admin |
 | 7 | Profil (nama dan nomor HP) | `/api/profil` | Semua |
-| 8 | Chatbot AI (Opi) | `/api/chatbot`, `/app`, `/chatbot` | Semua (setelah login) |
+| 8 | Chatbot AI (KosBot) | `/api/chatbot`, `/app`, `/chatbot` | Semua (setelah login) |
 
 Aturan penting:
 - Alur pesanan: **Diajukan → Disetujui → Selesai**, atau **Dibatalkan**. Pesanan Selesai membuat barang **Terjual**.
@@ -88,7 +88,7 @@ Kode status yang dipakai: `200` berhasil, `201` data dibuat, `400` data tidak va
 
 ## 6. Chatbot AI
 
-Opi, asisten OperKos, menjawab pertanyaan seputar barang dan cara memakai aplikasi. Setiap pertanyaan dikirim ke OpenRouter (model gratis `openrouter/free`) bersama aturan aplikasi dan data terbaru dari database (daftar kategori dan barang Tersedia), sehingga chatbot hanya menyebut barang yang benar-benar ada. Chatbot tidak memberikan nomor HP atau email pengguna. Bila layanan AI tidak dapat dihubungi, API tetap membalas dengan jawaban cadangan.
+KosBot, asisten OperKos, menjawab pertanyaan seputar barang dan cara memakai aplikasi. Setiap pertanyaan dikirim ke OpenRouter (model gratis `openrouter/free`) bersama aturan aplikasi dan data terbaru dari database (daftar kategori dan barang Tersedia), sehingga chatbot hanya menyebut barang yang benar-benar ada. Chatbot tidak memberikan nomor HP atau email pengguna. Bila layanan AI tidak dapat dihubungi, API tetap membalas dengan jawaban cadangan.
 
 Contoh request `POST /api/chatbot`:
 ~~~json
@@ -153,4 +153,4 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 - **Penanganan Input Tidak Wajar** (`1a1da55`): ID terlalu panjang, kolom dengan jenis data yang salah, JSON rusak, dan alamat yang tidak ada dibalas dengan status dan pesan JSON yang jelas.
 - **Pesanan Barang Terjual** (`6fb9ce0`): Pesanan lain otomatis dibatalkan saat barang terjual.
 - **Web OperKos** (`f6376ec`, `080d762`, `3a1d67e`): Halaman depan dan web aplikasi yang memakai API untuk katalog, barang, pesanan, favorit, profil, dan menu Admin.
-- **Chatbot Opi** (`cf489c9`, `43f59aa`): Tombol chat melayang dengan saran pertanyaan, serta tombol Edit Profil di halaman profil.
+- **Chatbot KosBot** (`cf489c9`, `43f59aa`): Tombol chat melayang dengan saran pertanyaan, serta tombol Edit Profil di halaman profil.
