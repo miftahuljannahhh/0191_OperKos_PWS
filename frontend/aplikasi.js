@@ -53,6 +53,8 @@ module.exports = `<!DOCTYPE html>
     .tombol.garis:hover { background: var(--lembut); }
     .tombol.bahaya { background: #fff; color: #a92a20; border-color: #e6c0bc; }
     .tombol.bahaya:hover { background: #fdf0ee; }
+    .tombol.merah { background: #b3261e; border-color: #b3261e; }
+    .tombol.merah:hover { background: #8c1d17; border-color: #8c1d17; }
     .tombol:disabled { opacity: .6; cursor: default; }
     :focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
     .salah { color: #a92a20; font-size: 13px; margin-top: 5px; }
@@ -96,7 +98,7 @@ module.exports = `<!DOCTYPE html>
     <div class="baris">
         <a class="merek" href="/"><span class="logo">O</span>OperKos</a>
         <span id="namaPengguna"></span>
-        <button id="keluar" class="tombol garis" type="button" hidden>Keluar</button>
+        <button id="keluar" class="tombol bahaya" type="button" hidden>Keluar</button>
     </div>
     <nav id="menu"></nav>
 </header>
@@ -248,7 +250,10 @@ module.exports = `<!DOCTYPE html>
         );
         $("kotak").showModal();
     }
-    const yakin = (tanya, teksTombol, jalankan) => dialog(tanya, [], teksTombol, jalankan);
+    const yakin = (tanya, teksTombol, jalankan) => {
+        dialog(tanya, [], teksTombol, jalankan);
+        $("kotak").querySelector("[type=submit]").classList.toggle("merah", ["Hapus", "Batalkan", "Ya, keluar"].includes(teksTombol));
+    };
 
     // ===== 4. Kerangka halaman daftar: judul, pencarian, saringan, dan kartu =====
     const ingatan = {}; // pencarian dan saringan terakhir setiap halaman
