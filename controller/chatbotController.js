@@ -31,7 +31,7 @@ async function ambilKonteks() {
 
     const daftarKategori = kategori.map((k) => k.nama).join(", ") || "(belum ada)";
     const daftarBarang = barang.length
-        ? barang.map((b) => `- ${b.judul} | ${rupiah(b.harga)} | ${b.kondisi} | ${b.kategori ? b.kategori.nama : "-"}`).join("\n")
+        ? barang.map((b) => `- ${b.judul}, ${rupiah(b.harga)}, kondisi ${b.kondisi}, kategori ${b.kategori ? b.kategori.nama : "-"}`).join("\n")
         : "(belum ada barang tersedia)";
 
     return { daftarKategori, daftarBarang };
@@ -49,7 +49,7 @@ function instruksiSistem({ daftarKategori, daftarBarang }) {
         "- Kondisi barang: Seperti Baru, Bagus, atau Layak Pakai.\n" +
         "- Pengguna tidak bisa memesan atau memfavoritkan barangnya sendiri.\n\n" +
         `Kategori yang ada: ${daftarKategori}\n\n` +
-        `Barang yang sedang tersedia (judul | harga | kondisi | kategori):\n${daftarBarang}\n\n` +
+        `Barang yang sedang tersedia (judul, harga, kondisi, kategori):\n${daftarBarang}\n\n` +
         "Hanya sebutkan barang yang ada di daftar di atas, jangan mengarang barang atau harga. " +
         "Jangan pernah memberikan nomor HP, email, atau data pribadi pengguna. Tulis teks biasa tanpa format Markdown (tanpa tanda * atau #). " +
         "Jika pertanyaan tidak berhubungan dengan OperKos atau barang kos, arahkan kembali dengan sopan."
