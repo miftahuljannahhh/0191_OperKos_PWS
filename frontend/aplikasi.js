@@ -6,43 +6,78 @@ module.exports = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OperKos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@5/index.css">
 <style>
+    :root { --hijau: #0b5d50; --tua: #0a2e28; --lembut: #e3f1ec; --kuning: #ffc94a; --garis: #dfe5e0; --redup: #55655f; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f7f6; color: #17302c; }
-    header { background: #fff; border-bottom: 1px solid #d6e3e0; }
-    .baris { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .merek { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: inherit; text-decoration: none; margin-right: auto; }
-    .logo { width: 36px; height: 36px; border-radius: 10px; background: #00796b; color: #fff; display: grid; place-items: center; }
-    nav { max-width: 1040px; margin: 0 auto; padding: 0 12px; display: flex; overflow-x: auto; }
-    nav button, nav a { flex: none; background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px; font: inherit; font-weight: 600; color: #45605b; cursor: pointer; text-decoration: none; }
-    nav button.aktif { color: #00574d; border-color: #00796b; }
-    main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
-    h1 { font-size: 26px; margin: 0; }
-    h2 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
-    .kepala { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .alat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    .alat input { flex: 1 1 220px; }
-    .alat select { flex: 0 1 200px; }
-    .kisi { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-    .kartu { background: #fff; border: 1px solid #d6e3e0; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-    .kartu p { margin: 0; color: #45605b; line-height: 1.45; overflow-wrap: anywhere; }
-    .harga { font-size: 20px; font-weight: 700; color: #00574d; }
-    .status { align-self: flex-start; background: #e0f0ed; color: #00574d; border-radius: 6px; padding: 3px 9px; font-size: 13px; font-weight: 600; }
-    .aksi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
-    input, select, textarea { width: 100%; border: 1px solid #a9bfba; border-radius: 10px; padding: 11px; font: inherit; color: inherit; background: #fff; }
-    input[type=checkbox] { width: 20px; height: 20px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
-    .tombol { border: 1px solid #00796b; border-radius: 10px; background: #00796b; color: #fff; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
-    .tombol.garis { background: #fff; color: #00574d; }
-    .tombol.bahaya { background: #fff; color: #b3261e; border-color: #b3261e; }
+    body { margin: 0; font-family: "Plus Jakarta Sans Variable", system-ui, "Segoe UI", sans-serif; background: #f7f8f5; color: #10231f; -webkit-font-smoothing: antialiased; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--garis); }
+    .baris, nav, main { max-width: 1160px; margin: 0 auto; }
+    .baris { padding: 14px 24px 8px; display: flex; align-items: center; gap: 14px; }
+    .merek { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: inherit; text-decoration: none; margin-right: auto; }
+    .logo { width: 36px; height: 36px; border-radius: 50% 50% 50% 8px; background: var(--hijau); color: var(--kuning); display: grid; place-items: center; }
+    #namaPengguna { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    nav { padding: 0 24px 12px; display: flex; gap: 6px; overflow-x: auto; }
+    nav:empty { display: none; }
+    nav button { flex: none; background: none; border: 0; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--redup); cursor: pointer; }
+    nav button:hover { background: var(--lembut); }
+    nav button.aktif { background: var(--tua); color: #fff; }
+    main { padding: 28px 24px 120px; }
+    h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+    h2 { font-size: 18px; line-height: 1.3; letter-spacing: -.01em; margin: 0; overflow-wrap: anywhere; }
+    .kepala { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .kepala.sambutan { background: var(--hijau); color: #fff; border-radius: 28px; padding: 44px 40px 72px; margin-bottom: -34px; }
+    .kepala.sambutan h1 { font-size: clamp(30px, 5vw, 48px); max-width: 17ch; }
+    .sambutan + .alat { margin: 0 24px 32px; padding: 12px; background: #fff; border-radius: 20px; box-shadow: 0 12px 32px rgba(10, 46, 40, .14); }
+    .alat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .alat input { flex: 1 1 240px; }
+    .alat select { flex: 0 1 210px; }
+    .kisi { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+    .kartu { background: #fff; border: 1px solid var(--garis); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: box-shadow .2s, transform .2s; }
+    .kartu:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10, 46, 40, .1); }
+    .kartu p { margin: 0; color: var(--redup); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+    .gambar { height: 132px; margin: -12px -12px 8px; border-radius: 14px; display: grid; place-items: center; background: #e9e1f5; color: #57407f; }
+    .gambar svg { width: 60px; height: 60px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .gambar.perabot { background: #ffe6cc; color: #8a4a12; }
+    .gambar.elektronik { background: #d9e8fb; color: #1f4f86; }
+    .gambar.dapur { background: #dcf1d6; color: #2b6423; }
+    .harga { font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--hijau); }
+    .status { align-self: flex-start; background: var(--lembut); color: var(--hijau); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+    .aksi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+    input, select, textarea { width: 100%; border: 1px solid #bccac4; border-radius: 12px; padding: 13px 14px; font: inherit; color: inherit; background: #fff; }
+    input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--hijau); }
+    label { display: block; font-size: 14px; font-weight: 700; margin: 16px 0 7px; }
+    .tombol { border: 1px solid var(--hijau); border-radius: 12px; background: var(--hijau); color: #fff; padding: 11px 18px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .tombol:hover { background: var(--tua); border-color: var(--tua); }
+    .tombol.garis { background: #fff; color: var(--hijau); border-color: #b9cdc6; }
+    .tombol.garis:hover { background: var(--lembut); }
+    .tombol.bahaya { background: #fff; color: #a92a20; border-color: #e6c0bc; }
+    .tombol.bahaya:hover { background: #fdf0ee; }
     .tombol:disabled { opacity: .6; cursor: default; }
-    :focus-visible { outline: 3px solid #4db6ac; outline-offset: 1px; }
-    .salah { color: #b3261e; font-size: 13px; margin-top: 4px; }
-    .masuk { max-width: 420px; margin: 40px auto; background: #fff; border: 1px solid #d6e3e0; border-radius: 14px; padding: 24px; }
-    dialog { width: min(460px, calc(100vw - 32px)); border: 0; border-radius: 14px; padding: 24px; color: inherit; }
-    dialog::backdrop { background: rgba(10, 30, 27, .5); }
-    #kabar { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); background: #17302c; color: #fff; border-radius: 10px; padding: 12px 18px; }
+    :focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
+    .salah { color: #a92a20; font-size: 13px; margin-top: 5px; }
+    .masuk { max-width: 440px; margin: 32px auto; background: #fff; border: 1px solid var(--garis); border-radius: 28px; padding: 36px; box-shadow: 0 18px 44px rgba(10, 46, 40, .08); }
+    .masuk form + p { margin: 24px 0 10px; color: var(--redup); }
+    dialog { width: min(480px, calc(100vw - 32px)); border: 0; border-radius: 24px; padding: 28px; color: inherit; }
+    dialog h2 { font-size: 22px; }
+    dialog::backdrop { background: rgba(10, 46, 40, .55); }
+    #kabar { position: fixed; z-index: 20; left: 50%; top: 20px; transform: translateX(-50%); max-width: calc(100vw - 32px); background: var(--tua); color: #fff; border-radius: 14px; padding: 14px 20px; font-weight: 600; }
+    #bukaChat { position: fixed; z-index: 10; right: 24px; bottom: 24px; border: 0; border-radius: 999px; padding: 16px 24px; background: var(--kuning); color: var(--tua); font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 10px 28px rgba(10, 46, 40, .28); }
+    #chat { position: fixed; z-index: 11; right: 24px; bottom: 24px; width: min(390px, calc(100vw - 32px)); height: min(580px, calc(100dvh - 48px)); display: flex; flex-direction: column; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 64px rgba(10, 46, 40, .32); }
+    .chatKepala { display: flex; justify-content: space-between; align-items: center; background: var(--hijau); color: #fff; padding: 12px 12px 12px 20px; }
+    .chatKepala button { background: none; border: 0; color: #fff; font: inherit; font-weight: 700; padding: 10px; cursor: pointer; }
+    #obrolan { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: #f7f8f5; }
+    .pesan { max-width: 86%; padding: 11px 15px; border-radius: 18px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pesan.asisten { align-self: flex-start; background: #fff; border: 1px solid var(--garis); border-bottom-left-radius: 5px; }
+    .pesan.saya { align-self: flex-end; background: var(--hijau); color: #fff; border-bottom-right-radius: 5px; }
+    .titik span { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--hijau); animation: titik 1.2s infinite; }
+    .titik span:nth-child(2) { animation-delay: .2s; }
+    .titik span:nth-child(3) { animation-delay: .4s; }
+    @keyframes titik { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+    #formChat { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--garis); }
     #kabar:empty, [hidden] { display: none !important; }
+    @media (max-width: 600px) { .kepala.sambutan { padding: 32px 24px 64px; } .sambutan + .alat { margin: 0 12px 24px; } .masuk { padding: 26px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -57,6 +92,15 @@ module.exports = `<!DOCTYPE html>
 <main id="isi"></main>
 <dialog id="kotak"></dialog>
 <div id="kabar" role="status"></div>
+<button id="bukaChat" type="button" hidden>Tanya Asisten</button>
+<section id="chat" aria-label="Asisten OperKos" hidden>
+    <div class="chatKepala"><strong>Asisten OperKos</strong><button id="tutupChat" type="button">Tutup</button></div>
+    <div id="obrolan" aria-live="polite"></div>
+    <form id="formChat">
+        <input id="isiChat" maxlength="500" placeholder="Tulis pertanyaan..." aria-label="Pertanyaan" autocomplete="off">
+        <button id="kirimChat" class="tombol" type="submit">Kirim</button>
+    </form>
+</section>
 
 <script>
     // ===== 1. Pembantu =====
@@ -197,7 +241,7 @@ module.exports = `<!DOCTYPE html>
 
     // ===== 4. Kerangka halaman daftar: judul, pencarian, saringan, dan kartu =====
     const ingatan = {}; // pencarian dan saringan terakhir setiap halaman
-    function halamanDaftar({ judul, alamat, tambah, saringan = [], kartu, kosong }) {
+    function halamanDaftar({ judul, alamat, tambah, saringan = [], kartu, kosong, sambutan }) {
         const nomor = nomorHalaman;
         const ingat = ingatan[judul] || (ingatan[judul] = {});
         const kisi = buat("div", { kelas: "kisi" });
@@ -233,7 +277,7 @@ module.exports = `<!DOCTYPE html>
 
         kisi.append(buat("p", {}, "Memuat..."));
         $("isi").replaceChildren(
-            buat("div", { kelas: "kepala" }, buat("h1", {}, judul), tambah && tombol(tambah.teks, tambah.klik)),
+            buat("div", { kelas: "kepala" + (sambutan ? " sambutan" : "") }, buat("h1", {}, sambutan || judul), tambah && tombol(tambah.teks, tambah.klik)),
             buat("div", { kelas: "alat" }, cari, pilih),
             kisi
         );
@@ -241,6 +285,20 @@ module.exports = `<!DOCTYPE html>
     }
     const kartuIsi = (...isi) => buat("article", { kelas: "kartu" }, isi);
     const aksi = (...isi) => buat("div", { kelas: "aksi" }, isi);
+
+    // Gambar sederhana sesuai kategori, karena API PWS tidak memakai foto
+    const IKON = {
+        perabot: '<path d="M6 17h36M10 17v23M38 17v23M10 27h28"/>',
+        elektronik: '<rect x="7" y="9" width="34" height="23" rx="3"/><path d="M24 32v8M16 40h16"/>',
+        dapur: '<path d="M9 20h30v13a7 7 0 0 1-7 7H16a7 7 0 0 1-7-7zM4 25h5M39 25h5M12 14h24M24 9v5"/>',
+        lainnya: '<path d="M8 16l16-8 16 8v17l-16 8-16-8zM8 16l16 8 16-8M24 24v17"/>'
+    };
+    function gambar(kategori) {
+        const jenis = Object.keys(IKON).find((k) => String(kategori).toLowerCase().includes(k)) || "lainnya";
+        const e = buat("div", { kelas: "gambar " + jenis, "aria-hidden": "true" });
+        e.innerHTML = '<svg viewBox="0 0 48 48">' + IKON[jenis] + "</svg>";
+        return e;
+    }
 
     // ===== 5. Halaman Client =====
     const KONDISI = ["Seperti Baru", "Bagus", "Layak Pakai"].map((k) => [k, k]);
@@ -251,9 +309,9 @@ module.exports = `<!DOCTYPE html>
         const kategori = await pilihanKategori();
         if (nomor !== nomorHalaman) return;
         return halamanDaftar({
-            judul: "Katalog", alamat: "/barang", kosong: "Belum ada barang yang cocok.",
+            judul: "Katalog", sambutan: "Halo " + pengguna.nama + ", cari barang apa hari ini?", alamat: "/barang", kosong: "Belum ada barang yang cocok.",
             saringan: [{ nama: "kategori_id", label: "Kategori", pilihan: [["", "Semua kategori"], ...kategori] }],
-            kartu: (b) => kartuIsi(
+            kartu: (b) => kartuIsi(gambar(b.kategori),
                 buat("h2", {}, b.judul), buat("div", { kelas: "harga" }, rupiah(b.harga)),
                 buat("p", {}, b.kondisi + ", " + b.kategori), buat("p", {}, b.deskripsi), buat("p", {}, "Penjual: " + b.penjual),
                 aksi(
@@ -283,7 +341,7 @@ module.exports = `<!DOCTYPE html>
     const barangSaya = () => halamanDaftar({
         judul: "Barang Saya", alamat: "/barang", kosong: "Belum ada barang. Tekan Tambah Barang untuk mulai menjual.",
         tambah: { teks: "Tambah Barang", klik: () => formBarang() },
-        kartu: (b) => kartuIsi(
+        kartu: (b) => kartuIsi(gambar(b.kategori),
             buat("h2", {}, b.judul), buat("div", { kelas: "harga" }, rupiah(b.harga)), buat("span", { kelas: "status" }, b.status),
             buat("p", {}, b.kondisi + ", " + b.kategori), buat("p", {}, b.deskripsi),
             aksi(
@@ -374,6 +432,7 @@ module.exports = `<!DOCTYPE html>
         ], "Simpan", async (d) => {
             const hasil = await api("PUT", "/profil", d);
             $("namaPengguna").textContent = hasil.data.nama;
+            pengguna.nama = hasil.data.nama;
             kabar(hasil.message);
         }));
     }
@@ -426,6 +485,7 @@ module.exports = `<!DOCTYPE html>
         $("menu").replaceChildren();
         $("namaPengguna").textContent = "";
         $("keluar").hidden = true;
+        kosongkanChat();
         halamanMasuk("", keterangan || "Sesi berakhir, silakan masuk lagi.");
     }
 
@@ -446,11 +506,55 @@ module.exports = `<!DOCTYPE html>
         }
         const daftar = Object.keys(HALAMAN[pengguna.role]);
         ingatan["Barang Saya"] = { tipe: "saya" }; // GET /api/barang?tipe=saya
-        $("menu").replaceChildren(...daftar.map((n) => buat("button", { type: "button", klik: () => bukaHalaman(n) }, n)), buat("a", { href: "/chatbot" }, "Asisten AI"));
+        $("menu").replaceChildren(...daftar.map((n) => buat("button", { type: "button", klik: () => bukaHalaman(n) }, n)));
         $("namaPengguna").textContent = pengguna.nama;
         $("keluar").hidden = false;
+        bukaChat(false);
         bukaHalaman(daftar[0]);
     }
+
+    // ===== 9. Chat Asisten AI (tombol melayang), memakai POST /api/chatbot =====
+    let riwayat = [];
+    function tulisPesan(kelas, ...isi) {
+        const p = buat("div", { kelas: "pesan " + kelas }, isi);
+        $("obrolan").append(p);
+        $("obrolan").scrollTop = $("obrolan").scrollHeight;
+        return p;
+    }
+    function bukaChat(buka) {
+        $("chat").hidden = !buka;
+        $("bukaChat").hidden = buka || !pengguna;
+        if (buka && !$("obrolan").children.length) tulisPesan("asisten", "Halo! Mau cari barang kos apa hari ini?");
+        if (buka) $("isiChat").focus();
+    }
+    function kosongkanChat() {
+        riwayat = [];
+        $("obrolan").replaceChildren();
+        bukaChat(false);
+    }
+    $("bukaChat").addEventListener("click", () => bukaChat(true));
+    $("tutupChat").addEventListener("click", () => bukaChat(false));
+    $("formChat").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pesan = $("isiChat").value.trim();
+        if (!pesan) return;
+        const obrolanIni = riwayat;
+        $("isiChat").value = "";
+        $("kirimChat").disabled = true;
+        tulisPesan("saya", pesan);
+        const titik = tulisPesan("asisten titik", buat("span"), buat("span"), buat("span"));
+        try {
+            const { data } = await api("POST", "/chatbot", { pesan, riwayat });
+            if (obrolanIni !== riwayat) return; // sudah keluar sebelum jawaban datang
+            tulisPesan("asisten", data.jawaban);
+            riwayat.push({ role: "user", content: pesan }, { role: "assistant", content: data.jawaban });
+        } catch (galat) {
+            if (obrolanIni === riwayat) tulisPesan("asisten", (galat.kolom && galat.kolom.pesan) || galat.message);
+        } finally {
+            titik.remove();
+            $("kirimChat").disabled = false;
+        }
+    });
 
     if (sessionStorage.getItem("accessToken")) mulai();
     else halamanMasuk();
