@@ -98,7 +98,7 @@ module.exports = `<!DOCTYPE html>
     <div class="baris">
         <a class="merek" href="/"><span class="logo">O</span>OperKos</a>
         <span id="namaPengguna"></span>
-        <button id="keluar" class="tombol bahaya" type="button" hidden>Keluar</button>
+        <button id="keluar" class="tombol garis" type="button" hidden>Keluar</button>
     </div>
     <nav id="menu"></nav>
 </header>
@@ -252,7 +252,7 @@ module.exports = `<!DOCTYPE html>
     }
     const yakin = (tanya, teksTombol, jalankan) => {
         dialog(tanya, [], teksTombol, jalankan);
-        $("kotak").querySelector("[type=submit]").classList.toggle("merah", ["Hapus", "Batalkan", "Ya, keluar"].includes(teksTombol));
+        $("kotak").querySelector("[type=submit]").classList.toggle("merah", teksTombol === "Ya, keluar");
     };
 
     // ===== 4. Kerangka halaman daftar: judul, pencarian, saringan, dan kartu =====
