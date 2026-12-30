@@ -55,6 +55,8 @@ module.exports = `<!DOCTYPE html>
     .tombol.bahaya:hover { background: #fdf0ee; }
     .tombol.merah { background: #b3261e; border-color: #b3261e; }
     .tombol.merah:hover { background: #8c1d17; border-color: #8c1d17; }
+    .tombol.ikon { width: 46px; height: 46px; padding: 0; display: grid; place-items: center; }
+    .tombol.ikon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .tombol:disabled { opacity: .6; cursor: default; }
     :focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
     .salah { color: #a92a20; font-size: 13px; margin-top: 5px; }
@@ -98,7 +100,7 @@ module.exports = `<!DOCTYPE html>
     <div class="baris">
         <a class="merek" href="/"><span class="logo">O</span>OperKos</a>
         <span id="namaPengguna"></span>
-        <button id="keluar" class="tombol garis" type="button" hidden>Keluar</button>
+        <button id="keluar" class="tombol garis ikon" type="button" title="Keluar" aria-label="Keluar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg></button>
     </div>
     <nav id="menu"></nav>
 </header>
