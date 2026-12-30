@@ -75,6 +75,17 @@ module.exports = `<!DOCTYPE html>
     .titik span:nth-child(3) { animation-delay: .4s; }
     @keyframes titik { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
     #formChat { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--garis); }
+    .profil { max-width: 520px; margin: 0 auto; background: #fff; border: 1px solid var(--garis); border-radius: 28px; padding: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .profil h1 { text-align: center; overflow-wrap: anywhere; }
+    .profil .status { align-self: center; margin-bottom: 12px; }
+    .profil .tombol { width: 100%; margin-top: 16px; padding: 14px; }
+    .inisial { width: 104px; height: 104px; border-radius: 50% 50% 50% 22px; background: var(--kuning); color: var(--tua); font-size: 46px; font-weight: 800; display: grid; place-items: center; }
+    .data { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--garis); }
+    .data span { color: var(--redup); }
+    .data strong { overflow-wrap: anywhere; }
+    .saran { display: flex; flex-wrap: wrap; gap: 8px; }
+    .saran button { border: 1px solid #b9cdc6; border-radius: 999px; background: #fff; color: var(--hijau); padding: 9px 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .saran button:hover { background: var(--lembut); }
     #kabar:empty, [hidden] { display: none !important; }
     @media (max-width: 600px) { .kepala.sambutan { padding: 32px 24px 64px; } .sambutan + .alat { margin: 0 12px 24px; } .masuk { padding: 26px; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -92,12 +103,12 @@ module.exports = `<!DOCTYPE html>
 <main id="isi"></main>
 <dialog id="kotak"></dialog>
 <div id="kabar" role="status"></div>
-<button id="bukaChat" type="button" hidden>Tanya Asisten</button>
-<section id="chat" aria-label="Asisten OperKos" hidden>
-    <div class="chatKepala"><strong>Asisten OperKos</strong><button id="tutupChat" type="button">Tutup</button></div>
+<button id="bukaChat" type="button" hidden>Kepo? Tanya Opi</button>
+<section id="chat" aria-label="Chat dengan Opi" hidden>
+    <div class="chatKepala"><strong>Opi, asisten OperKos</strong><button id="tutupChat" type="button">Tutup</button></div>
     <div id="obrolan" aria-live="polite"></div>
     <form id="formChat">
-        <input id="isiChat" maxlength="500" placeholder="Tulis pertanyaan..." aria-label="Pertanyaan" autocomplete="off">
+        <input id="isiChat" maxlength="500" placeholder="Tanya apa aja soal OperKos" aria-label="Pertanyaan" autocomplete="off">
         <button id="kirimChat" class="tombol" type="submit">Kirim</button>
     </form>
 </section>
@@ -309,7 +320,7 @@ module.exports = `<!DOCTYPE html>
         const kategori = await pilihanKategori();
         if (nomor !== nomorHalaman) return;
         return halamanDaftar({
-            judul: "Katalog", sambutan: "Halo " + pengguna.nama + ", cari barang apa hari ini?", alamat: "/barang", kosong: "Belum ada barang yang cocok.",
+            judul: "Katalog", sambutan: "Halo " + pengguna.nama + ", cari barang apa hari ini?", alamat: "/barang", kosong: "Belum ada barang dari pengguna lain yang cocok.",
             saringan: [{ nama: "kategori_id", label: "Kategori", pilihan: [["", "Semua kategori"], ...kategori] }],
             kartu: (b) => kartuIsi(gambar(b.kategori),
                 buat("h2", {}, b.judul), buat("div", { kelas: "harga" }, rupiah(b.harga)),
@@ -423,18 +434,26 @@ module.exports = `<!DOCTYPE html>
     });
 
     // ===== 7. Profil, masuk, dan daftar =====
+    // Profil tampil dulu, lalu bisa diubah lewat tombol Edit Profil
     async function profil() {
         const nomor = nomorHalaman;
         const { data } = await api("GET", "/profil");
         if (nomor !== nomorHalaman) return;
-        $("isi").replaceChildren(buat("h1", {}, "Profil"), buat("p", {}, data.email), formulir([
+        const baris = (label, nilai) => buat("div", { kelas: "data" }, buat("span", {}, label), buat("strong", {}, nilai || "Belum diisi"));
+        const edit = () => dialog("Edit Profil", [
             { nama: "nama", label: "Nama", nilai: data.nama }, { nama: "no_hp", label: "Nomor HP", tipe: "tel", nilai: data.no_hp }
         ], "Simpan", async (d) => {
             const hasil = await api("PUT", "/profil", d);
-            $("namaPengguna").textContent = hasil.data.nama;
             pengguna.nama = hasil.data.nama;
-            kabar(hasil.message);
-        }));
+            $("namaPengguna").textContent = hasil.data.nama;
+            return hasil;
+        });
+        $("isi").replaceChildren(buat("section", { kelas: "profil" },
+            buat("div", { kelas: "inisial", "aria-hidden": "true" }, data.nama.trim().charAt(0).toUpperCase()),
+            buat("h1", {}, data.nama), buat("span", { kelas: "status" }, data.role === "ADMIN" ? "Admin" : "Client"),
+            baris("Email", data.email), baris("Nomor HP", data.no_hp),
+            tombol("Edit Profil", edit)
+        ));
     }
 
     function halamanMasuk(email, keterangan) {
@@ -524,7 +543,13 @@ module.exports = `<!DOCTYPE html>
     function bukaChat(buka) {
         $("chat").hidden = !buka;
         $("bukaChat").hidden = buka || !pengguna;
-        if (buka && !$("obrolan").children.length) tulisPesan("asisten", "Halo! Mau cari barang kos apa hari ini?");
+        if (buka && !$("obrolan").children.length) {
+            tulisPesan("asisten", "Haii, aku Opi! Lagi nyari barang kos apa? Sini aku spill yang masih ready.");
+            const saran = ["Spill yang paling murah", "Ada meja belajar?", "Cara belinya gimana?"];
+            $("obrolan").append(buat("div", { kelas: "saran", id: "saranChat" }, saran.map((s) => buat("button", {
+                type: "button", klik: () => { $("isiChat").value = s; $("formChat").requestSubmit(); }
+            }, s))));
+        }
         if (buka) $("isiChat").focus();
     }
     function kosongkanChat() {
@@ -541,6 +566,7 @@ module.exports = `<!DOCTYPE html>
         const obrolanIni = riwayat;
         $("isiChat").value = "";
         $("kirimChat").disabled = true;
+        if ($("saranChat")) $("saranChat").remove();
         tulisPesan("saya", pesan);
         const titik = tulisPesan("asisten titik", buat("span"), buat("span"), buat("span"));
         try {
