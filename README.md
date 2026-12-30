@@ -153,4 +153,5 @@ Berikut adalah linimasa pengembangan proyek berdasarkan riwayat git commit:
 - **Penanganan Input Tidak Wajar** (`1a1da55`): ID terlalu panjang, kolom dengan jenis data yang salah, JSON rusak, dan alamat yang tidak ada dibalas dengan status dan pesan JSON yang jelas.
 - **Pesanan Barang Terjual** (`6fb9ce0`): Pesanan lain otomatis dibatalkan saat barang terjual.
 - **Web OperKos** (`f6376ec`, `080d762`, `3a1d67e`): Halaman depan dan web aplikasi yang memakai API untuk katalog, barang, pesanan, favorit, profil, dan menu Admin.
-- **Chatbot KosBot** (`cf489c9`, `43f59aa`): Tombol chat melayang dengan saran pertanyaan, serta tombol Edit Profil di halaman profil.
+- **Chatbot KosBot** (`cf489c9`, `43f59aa`, `77567e3`): Tombol chat melayang dengan saran pertanyaan, serta tombol Edit Profil di halaman profil.
+- **Konfirmasi Keluar** (`fe0af94`, `ca268fb`, `b74d3ff`): Tombol keluar berupa ikon dan meminta konfirmasi sebelum keluar dari akun.
