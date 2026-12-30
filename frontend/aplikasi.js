@@ -508,11 +508,13 @@ module.exports = `<!DOCTYPE html>
         halamanMasuk("", keterangan || "Sesi berakhir, silakan masuk lagi.");
     }
 
-    $("keluar").addEventListener("click", () => {
+    // Keluar hanya dijalankan setelah pengguna memilih yakin
+    $("keluar").addEventListener("click", () => yakin("Yakin mau keluar dari akun?", "Ya, keluar", async () => {
         const refreshToken = sessionStorage.getItem("refreshToken");
         kirim("POST", "/auth/logout", { refreshToken }).catch(() => {});
         keluarkan("Kamu sudah keluar.");
-    });
+        return { message: "Kamu sudah keluar." };
+    }));
 
     // Setelah login: ambil data akun, lalu tampilkan menu sesuai perannya
     async function mulai() {

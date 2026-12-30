@@ -204,6 +204,7 @@ module.exports = `<!DOCTYPE html>
     document.querySelectorAll("#saran button").forEach((b) => b.addEventListener("click", () => tanya(b.textContent)));
 
     $("keluar").addEventListener("click", async () => {
+        if (!confirm("Yakin mau keluar dari akun?")) return;
         if (refreshToken) {
             fetch("/api/auth/logout", {
                 method: "POST",
